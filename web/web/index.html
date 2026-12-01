@@ -1,27 +1,417 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="obsidian">
 <head>
-    <meta charset="UTF-8">
-    <title>לוח בקרה - חניון חכם</title>
-    <style>
-        body { font-family: Arial, sans-serif; text-align: center; background-color: #f4f4f9; }
-        .car-card { display: inline-block; margin: 20px; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        img { width: 300px; height: auto; border-radius: 5px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA VIP — לוח בקרה לחניון רכבי יוקרה</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #15171c;
+      --surface-2: #1d2028;
+      --text: #f5f3ee;
+      --muted: #a6a39b;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --border: rgba(212, 175, 55, 0.24);
+      --emerald: #2ecc71;
+      --crimson: #e74c3c;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="champagne"] {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-2: #efeae0;
+      --text: #181715;
+      --muted: #5e5a52;
+      --gold: #9e7616;
+      --gold-soft: rgba(158, 118, 22, 0.12);
+      --border: rgba(158, 118, 22, 0.28);
+      --emerald: #1b8a4b;
+      --crimson: #b82c2c;
+      --shadow: 0 12px 28px rgba(24, 23, 21, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 20px 56px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    button.btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    button.btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+    }
+
+    button.btn-gold {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .banner-vip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .car-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plate-frame {
+      position: relative;
+      background: var(--surface-2);
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .plate-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-vip {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #111317;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-status {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(46, 204, 113, 0.18);
+      color: var(--emerald);
+      border: 1px solid rgba(46, 204, 113, 0.45);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .fallback-box {
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .car-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .car-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .car-meta {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .valet-note {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--gold);
+    }
+
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
 </head>
 <body>
-    <h1>לוח בקרה לשומר - מצלמות חניון</h1>
-    <p>תמונות רכבים נכנסים (נטענות משרת האחסון Apache):</p>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand-tag">AURELIA VIP VALET • SMART PARKING</div>
+        <h1>חניון רכבי יוקרה — דאשבורד שומר</h1>
+        <p class="subtitle">ניטור כניסות בזמן אמת • תמונות לוחיות רישוי משרת האחסון</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="themeBtn" type="button">מצב שמפניה בהיר</button>
+        <button class="btn btn-gold" id="refreshBtn" type="button">רענון תמונות</button>
+      </div>
+    </header>
 
-    <div class="car-card">
-        <h3>רכב 1</h3>
-        <!-- שימו לב: התמונה נטענת מפורט 8081 שבו יושב שרת ה-Apache -->
-        <img src="http://localhost:8081/car1.jpg" alt="רכב 1">
+    <div class="banner-vip">
+      <span><strong>רכב יוקרה נכנס:</strong> אנא ודאו שער פנוי בשורת ה-VIP וקבלת פנים אדיבה לנהג.</span>
+      <span id="lastUpdate">עודכן כעת</span>
     </div>
 
-    <div class="car-card">
-        <h3>רכב 2</h3>
-        <img src="http://localhost:8081/car2.jpg" alt="רכב 2">
-    </div>
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-label">רכבים מוצגים בדאשבורד</div>
+        <div class="stat-value" id="carCount">3 / 12</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">סטטוס חניון VIP</div>
+        <div class="stat-value" id="lotStatus">פתוח ל-VIP</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">תעריף VIP שעתי</div>
+        <div class="stat-value">₪45 / שעה</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">שרת אחסון (Apache Volume)</div>
+        <div class="stat-value">/plates/</div>
+      </div>
+    </section>
+
+    <main class="grid" id="carsGrid"></main>
+
+    <footer>
+      Smart Parking License Plate Tracker — Track 1 (Nginx + Apache + Docker Volume)
+    </footer>
+  </div>
+
+  <script>
+    const INITIAL_CARS = [
+      {
+        id: "vip-1",
+        model: "Porsche 911 GT3",
+        plate: "77-911-88",
+        bay: "VIP-01",
+        entryTime: "16:12",
+        file: "car1.jpg",
+        note: "קבלת פנים VIP — שמירה בעמדה מוצלת ומקורה"
+      },
+      {
+        id: "vip-2",
+        model: "Mercedes-AMG G63",
+        plate: "44-630-99",
+        bay: "VIP-02",
+        entryTime: "16:24",
+        file: "car2.jpg",
+        note: "רכב כבד יוקרתי — הוקצתה עמדה רחבה"
+      },
+      {
+        id: "vip-3",
+        model: "Ferrari Roma",
+        plate: "12-488-77",
+        bay: "VIP-03",
+        entryTime: "16:35",
+        file: "car3.jpg",
+        note: "הודעת שומר: נא להיזהר ממדרכת צד נמוכה"
+      }
+    ];
+
+    const grid = document.getElementById("carsGrid");
+    const themeBtn = document.getElementById("themeBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const lastUpdate = document.getElementById("lastUpdate");
+    const carCount = document.getElementById("carCount");
+    const lotStatus = document.getElementById("lotStatus");
+
+    function renderCars(cacheBust = "") {
+      grid.innerHTML = "";
+      INITIAL_CARS.forEach((car) => {
+        const card = document.createElement("article");
+        card.className = "car-card";
+
+        const frame = document.createElement("div");
+        frame.className = "plate-frame";
+
+        const vipBadge = document.createElement("span");
+        vipBadge.className = "badge-vip";
+        vipBadge.textContent = "רכב יוקרה נכנס";
+
+        const statusBadge = document.createElement("span");
+        statusBadge.className = "badge-status";
+        statusBadge.textContent = "בחניון";
+
+        const img = document.createElement("img");
+        const query = cacheBust ? `?v=${cacheBust}` : "";
+        img.src = `/plates/${car.file}${query}`;
+        img.alt = `לוחית רישוי ${car.plate} — ${car.model}`;
+
+        img.onerror = () => {
+          img.remove();
+          const fallback = document.createElement("div");
+          fallback.className = "fallback-box";
+          fallback.innerHTML = `ממתין לקובץ <strong>/plates/${car.file}</strong> בשרת Apache<br/>הניחו תמונה בשם זה בתיקיית <code>storage/plates/</code>`;
+          frame.appendChild(fallback);
+        };
+
+        frame.appendChild(vipBadge);
+        frame.appendChild(statusBadge);
+        frame.appendChild(img);
+
+        const body = document.createElement("div");
+        body.className = "car-body";
+        body.innerHTML = `
+          <div class="car-title">${car.model}</div>
+          <div class="car-meta">לוחית: <strong>${car.plate}</strong> • עמדה: <strong>${car.bay}</strong></div>
+          <div class="car-meta">שעת כניסה: <strong>${car.entryTime}</strong></div>
+          <div class="valet-note">${car.note}</div>
+        `;
+
+        card.appendChild(frame);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+
+      carCount.textContent = `${INITIAL_CARS.length} / 12`;
+      lotStatus.textContent = INITIAL_CARS.length >= 12 ? "חניון מלא" : "פתוח ל-VIP";
+      const now = new Date().toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      lastUpdate.textContent = `עודכן לאחרונה: ${now}`;
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "obsidian" ? "champagne" : "obsidian";
+      html.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "obsidian" ? "מצב שמפניה בהיר" : "מצב אובסידיאן כהה";
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      renderCars(Date.now());
+    });
+
+    renderCars();
+  </script>
 </body>
 </html>
