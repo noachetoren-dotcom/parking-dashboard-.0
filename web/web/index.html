@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>לוח בקרה - חניון חכם</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f4f4f9; }
+        .car-card { display: inline-block; margin: 20px; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        img { width: 300px; height: auto; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>לוח בקרה לשומר - מצלמות חניון</h1>
+    <p>תמונות רכבים נכנסים (נטענות משרת האחסון Apache):</p>
+
+    <div class="car-card">
+        <h3>רכב 1</h3>
+        <!-- שימו לב: התמונה נטענת מפורט 8081 שבו יושב שרת ה-Apache -->
+        <img src="http://localhost:8081/car1.jpg" alt="רכב 1">
+    </div>
+
+    <div class="car-card">
+        <h3>רכב 2</h3>
+        <img src="http://localhost:8081/car2.jpg" alt="רכב 2">
+    </div>
+</body>
+</html>
