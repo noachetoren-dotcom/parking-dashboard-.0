@@ -1,0 +1,13 @@
+services:
+ web-server:
+   build: ./web
+   container_name: parking-web
+   ports:
+   - "8080:80"
+
+   storage-server:
+    build: ./storage
+    container_name: parking-storage
+    ports:
+    - "8081:80"
+    

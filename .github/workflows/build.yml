@@ -1,0 +1,24 @@
+name: Build Docker Images 
+
+on:
+ push:
+    branches: [main]
+    pull_request:
+  
+    jobs:
+     build:
+     runs-on: ubuntu-latest
+     steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Images
+        run: docker compose build
+
+        -name: Test that containers start
+        run: |
+          docker compose up -d
+          sleep 5
+          curl -f http://localhost:8080
+          curl -f http://localhost:8081
+          docker compose down
