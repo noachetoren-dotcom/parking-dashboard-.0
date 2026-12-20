@@ -1,21 +1,21 @@
-name: Build Docker Images 
+name: Build Docker Images
 
 on:
- push:
+  push:
     branches: [main]
-    pull_request:
-  
-    jobs:
-     build:
-     runs-on: ubuntu-latest
-     steps:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Build Images
+      - name: Build images
         run: docker compose build
 
-        -name: Test that containers start
+      - name: Test that containers start
         run: |
           docker compose up -d
           sleep 5
